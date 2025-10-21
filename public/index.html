@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoticon - Reaction</title>
+
+    <!-- Style areas...  -->
+    <link rel="stylesheet" href="style.css" />
+
+</head>
+<body>
+
+    <!-- HTML script...  -->
+    <div class="container">
+        <!-- Button Open Modal  -->
+        <button class="btn-add" id="btn-add">+</button>
+        
+        <br />
+        <br />
+
+        <div id="container">
+            <!-- emoticon button list here...  -->
+        </div>
+    </div>
+
+    <!-- Form add new emoji  -->
+    <div class="modal" id="modal">
+        <div class="container">
+            <form class="form" id="form">
+                <div class="form-row">
+                    <label for="name">Name</label>
+                    <input placeholder="Input emoticon name" id="name" required autocomplete/>
+                </div>
+                <div class="form-row">
+                    <label for="emoji">Emoji</label>
+                    <input placeholder="Input emoji" id="emoji" required/>
+                </div>
+                <div class="form-row">
+                    <label for="bio">Bio</label>
+                    <textarea rows="5" id="bio"></textarea>
+                </div>
+                <div class="form-submit">
+                    <button type="button" id="btn-cancel">Cancel</button>
+                    <button type="submit" class="btn-submit">Submit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
