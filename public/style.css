@@ -1,35 +1,70 @@
+/* ==============================
+   Global Styles
+   ============================== */
+
+/* Set default font and box model for all elements */
 * {
     font-family: 'Lucida Sans', sans-serif !important;
     box-sizing: border-box;
 }
+
+/* ==============================
+   Container Styles
+   ============================== */
+
+/* Main container layout */
 .container {
-    width: 500px;
+    width: 500px !important;
     margin-left: auto;
     margin-right: auto;
-    margin-top: 100px;
-    /* text-align: center; */
     background-color: #fff;
     padding: 20px;
     border-radius: 14px;
 }
 
+/* Grid layout for the emoticon list */
+.list-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+/* Responsive layout for smaller screens */
+@media (max-width: 768px) {
+    .container {
+        max-width: 100%;
+    }
+    .list-container {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+/* ==============================
+   Emoticon Button Styles
+   ============================== */
+
+/* Style for each emoticon button */
 .btn-emoticon {
-    width: 140px;
-    height: 140px;
     font-size: 70px;
     border-radius: 20px;
     border-color: #eaeaea;
     border-style: solid;
     border-width: 6px;
     cursor: pointer;
-    margin-right: 10px;
-    margin-bottom: 10px;
+    padding: 10px;
+    aspect-ratio: 1 / 1;
 }
 
+/* Active state when button is selected */
 .btn-active {
-    border-color: blue;
+    border-color: #000000;
 }
 
+/* ==============================
+   Modal Styles
+   ============================== */
+
+/* Full-screen dark overlay (hidden by default) */
 .modal {
     position: fixed;
     display: none;
@@ -41,6 +76,11 @@
     z-index: 100;
 }
 
+/* ==============================
+   Form Styles
+   ============================== */
+
+/* Main form layout */
 .form {
     display: flex;
     flex-direction: column;
@@ -48,6 +88,7 @@
     width: 100%;
 }
 
+/* Each row in the form */
 .form-row {
     display: flex;
     flex-direction: column;
@@ -56,12 +97,16 @@
     align-items: start;
 }
 
+/* Submit button section (aligned to the right) */
 .form-submit {
     display: flex;
     justify-content: end;
     gap: 10px;
 }
-input, textarea {
+
+/* Input and textarea fields */
+input,
+textarea {
     padding: 12px 20px;
     width: 100%;
     border: 0;
@@ -70,6 +115,11 @@ input, textarea {
     font-family: 'Lucida Sans', sans-serif;
 }
 
+/* ==============================
+   Button Styles
+   ============================== */
+
+/* General button style */
 button {
     padding: 12px 20px;
     cursor: pointer;
@@ -78,12 +128,13 @@ button {
     font-weight: bold;
 }
 
+/* Submit button style */
 .btn-submit {
     background-color: rgb(47, 77, 176);
     color: white;
 }
 
-
+/* Floating add (+) button */
 .btn-add {
     position: fixed;
     right: 20px;

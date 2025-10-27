@@ -5,41 +5,56 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Emoticon - Reaction</title>
 
-    <!-- Style areas...  -->
+    <!-- Link to the main CSS file for page styling -->
     <link rel="stylesheet" href="style.css" />
 
+    <!-- Link to the web app manifest (used for PWA setup) -->
+    <link rel="manifest" href="manifest.json" />
+
+    <!-- Set the browser theme color (for mobile devices) -->
+    <meta name="theme-color" content="#000000" />
 </head>
 <body>
 
-    <!-- HTML script...  -->
+    <!-- Main content container -->
     <div class="container">
-        <!-- Button Open Modal  -->
+        <!-- Button to open the modal form -->
         <button class="btn-add" id="btn-add">+</button>
-        
-        <br />
-        <br />
 
-        <div id="container">
-            <!-- emoticon button list here...  -->
+        <!-- Page title -->
+        <h1>Emoticon List</h1>
+
+        <!-- Section to display the list of emoticon buttons -->
+        <div id="container" class="list-container">
+            <!-- Emoticon items will be added here by JavaScript -->
         </div>
     </div>
 
-    <!-- Form add new emoji  -->
+    <!-- Modal window for adding a new emoticon -->
     <div class="modal" id="modal">
         <div class="container">
+            <!-- Form for creating a new emoji entry -->
             <form class="form" id="form">
+                
+                <!-- Input for emoji name -->
                 <div class="form-row">
                     <label for="name">Name</label>
-                    <input placeholder="Input emoticon name" id="name" required autocomplete/>
+                    <input placeholder="Input emoticon name" id="name" required autocomplete="true"/>
                 </div>
+
+                <!-- Input for emoji symbol -->
                 <div class="form-row">
                     <label for="emoji">Emoji</label>
                     <input placeholder="Input emoji" id="emoji" required/>
                 </div>
+
+                <!-- Text area for emoji description -->
                 <div class="form-row">
                     <label for="bio">Bio</label>
                     <textarea rows="5" id="bio"></textarea>
                 </div>
+
+                <!-- Buttons to cancel or submit the form -->
                 <div class="form-submit">
                     <button type="button" id="btn-cancel">Cancel</button>
                     <button type="submit" class="btn-submit">Submit</button>
@@ -48,6 +63,7 @@
         </div>
     </div>
 
+    <!-- JavaScript file for handling interactions and logic -->
     <script src="script.js"></script>
 
 </body>

@@ -11,6 +11,11 @@ app.use(express.json());
 // === Serve static files from 'public' folder ===
 app.use(express.static(path.join(__dirname, "public")));
 
+// Send file index.html to public 
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "index.html"));
+});
+
 // === Use prefix '/api' for all routes ===
 app.use("/api", router);
 
