@@ -15,7 +15,7 @@ const buttonCancel = document.getElementById("btn-cancel");
 
 // Fetch all emoticon data from the backend API
 function loadEmojis() {
-    return fetch("http://localhost:3000/api/emoticon")
+    return fetch("http://localhost:3000/api/products")
         .then((res) => res.json())
         .then((result) => result);
 }
@@ -40,6 +40,49 @@ function createButton(item) {
     });
 }
 
+function createProductCard(item) {
+    const card = document.createElement("div");
+    card.className = "product";         // Add CSS class
+    card.id = item.id;                  // Set button ID
+
+    // Create image html element for product image 
+    const image = document.createElement('img');
+    image.className = "product-image";
+    image.src = item.image_url;
+    image.alt = item.name
+    
+    // Create div html element for product name 
+    const textName = document.createElement('div');
+    textName.className = "product-text";
+    textName.innerText = item.name;
+
+    // Create div html element for product price 
+    const textPrice = document.createElement('div');
+    textPrice.className = "product-text";
+    textPrice.innerText = 'Rp ' + item.price;
+    
+    // Create div html element for button add to cart 
+    const buttonAdd = document.createElement('button');
+    buttonAdd.className = "product-button";
+    buttonAdd.textContent = "Add to Cart";
+
+    
+    // Add image, name, rating price and button to the card element
+    card.appendChild(image);
+    card.appendChild(textName);
+    card.appendChild(textPrice);
+    // card.appendChild(rating);
+    card.appendChild(buttonAdd);
+
+    // Add card to container element 
+    container.appendChild(card);
+
+    // Show alert message when button add to cart is clicked
+    buttonAdd.addEventListener("click", () => {
+        alert(`The product ${item.name}. \n Added to cart`);
+    });
+}
+
 /* ==============================
    Reload Emoji List
    ============================== */
@@ -47,8 +90,10 @@ function createButton(item) {
 // Load all emojis from API and show them on the page
 function reloadEmoji() {
     loadEmojis().then((data) => {
+        container.innerHTML = "";
         data.forEach((item) => {
-            createButton(item);
+            // createButton(item);
+            createProductCard(item)
         });
     });
 }
@@ -70,7 +115,7 @@ function addNewEmoji(data) {
         body: JSON.stringify(data),
     };
 
-    return fetch("http://localhost:3000/api/emoticon", options)
+    return fetch("http://localhost:3000/api/products", options)
         .then((res) => res.json())
         .then((result) => console.log("result", result));
 }
@@ -82,13 +127,11 @@ function addNewEmoji(data) {
 // Get form values and send them to addNewEmoji()
 function submitEmoji() {
     const name = document.getElementById("name").value.trim();
-    const emoji = document.getElementById("emoji").value.trim();
-    const bio = document.getElementById("bio").value.trim();
+    const price = document.getElementById("price").value.trim();
+    const image_url = document.getElementById("image_url").value.trim();
 
     // Prepare data as JSON
-    const data = { name, emoji, bio };
-    console.log("data", data);
-
+    const data = { name, price, image_url };
     addNewEmoji(data);
 }
 
@@ -116,7 +159,7 @@ form.addEventListener("submit", async (e) => {
     reloadEmoji();               // Refresh the emoji list
     form.reset();                // Clear form inputs
 
-    alert("Add new emoji successful!");
+    console.log("Add new emoji successful!");
     modal.style.display = "none"; // Close modal
 });
 

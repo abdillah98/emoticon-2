@@ -27,28 +27,28 @@ const db = new sqlite3.Database("./database.sqlite", (err) => {
 
 // Create table if not exists
 db.run(`
-    CREATE TABLE IF NOT EXISTS emoticon (
+    CREATE TABLE IF NOT EXISTS products (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
-        emoji TEXT UNIQUE,
-        name TEXT,
-        bio TEXT
+        name TEXT UNIQUE,
+        price INTEGER,
+        image_url TEXT
     )
 `);
 
-// GET all emoticon
-router.get("/emoticon", (req, res) => {
-  db.all("SELECT * FROM emoticon", [], (err, rows) => {
+// GET all products
+router.get("/products", (req, res) => {
+  db.all("SELECT * FROM products", [], (err, rows) => {
     if (err) res.status(500).json({ error: err.message });
     else res.json(rows);
   });
 });
 
-// POST new emoticon
-router.post("/emoticon", (req, res) => {
-  const { emoji, name, bio } = req.body;
+// POST new products
+router.post("/products", (req, res) => {
+  const { name, price, image_url } = req.body;
   db.run(
-    "INSERT INTO emoticon (emoji, name, bio) VALUES (?, ?, ?)",
-    [emoji, name, bio],
+    "INSERT INTO products (name, price, image_url) VALUES (?, ?, ?)",
+    [name, price, image_url],
     function (err) {
       if (err) res.status(500).json({ error: err.message });
       else res.json({ id: this.lastID, ...req.body });
@@ -56,24 +56,24 @@ router.post("/emoticon", (req, res) => {
   );
 });
 
-// PUT update emoticon
-router.put("/emoticon/:id", (req, res) => {
-  const { emoji, name, bio } = req.body;
+// PUT update products
+router.put("/products/:id", (req, res) => {
+  const { name, price, image_url } = req.body;
   db.run(
-    "UPDATE emoticon SET emoji = ?, name = ?, bio = ? WHERE id = ?",
-    [emoji, name, bio, req.params.id],
+    "UPDATE products SET name = ?, price = ?, image_url = ? WHERE id = ?",
+    [name, price, image_url, req.params.id],
     function (err) {
       if (err) res.status(500).json({ error: err.message });
-      else res.json({ message: "Emoticon updated", data: req.body});
+      else res.json({ message: "Products updated", data: req.body});
     }
   );
 });
 
-// DELETE emoticon
-router.delete("/emoticon/:id", (req, res) => {
-  db.run("DELETE FROM emoticon WHERE id = ?", [req.params.id], function (err) {
+// DELETE products
+router.delete("/products/:id", (req, res) => {
+  db.run("DELETE FROM products WHERE id = ?", [req.params.id], function (err) {
     if (err) res.status(500).json({ error: err.message });
-    else res.json({ message: "User deleted" });
+    else res.json({ message: "Product deleted" });
   });
 });
 
